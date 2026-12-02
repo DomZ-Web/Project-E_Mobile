@@ -7,6 +7,9 @@
         <button type="button" data-bs-target="#heroPhoneCarousel" data-bs-slide-to="0" class="active"></button>
         <button type="button" data-bs-target="#heroPhoneCarousel" data-bs-slide-to="1"></button>
         <button type="button" data-bs-target="#heroPhoneCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#heroPhoneCarousel" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#heroPhoneCarousel" data-bs-slide-to="4"></button>
+        <button type="button" data-bs-target="#heroPhoneCarousel" data-bs-slide-to="5"></button>
     </div>
     <div class="carousel-inner">
         {{-- Slide 1: iPhone --}}
@@ -42,6 +45,48 @@
                     alt="Xiaomi Flagship">
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 px-4 py-2">
                     <h3 class="fw-bold mb-0">Xiaomi Flagship Series</h3>
+                    <p class="mb-0 small">Pro-grade Leica optics & performance</p>
+                </div>
+            </a>
+        </div>
+
+        {{-- Slide 4: Google Pixel --}}
+        <div class="carousel-item">
+            <a href="{{ route('home', ['brand' => 'Google']) }}#catalog">
+                <img src="{{ asset('image/banners/googlepixel-banner.jpg') }}"
+                    class="d-block w-100"
+                    style="max-height: 540px; object-fit: cover;"
+                    alt="Google Pixel">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 px-4 py-2">
+                    <h3 class="fw-bold mb-0">Google Pixel Series</h3>
+                    <p class="mb-0 small">Pro-grade Leica optics & performance</p>
+                </div>
+            </a>
+        </div>
+        
+        {{-- Slide 5: OPPO --}}
+        <div class="carousel-item">
+            <a href="{{ route('home', ['brand' => 'OPPO']) }}#catalog">
+                <img src="{{ asset('image/banners/oppo-banner.jpg') }}"
+                    class="d-block w-100"
+                    style="max-height: 540px; object-fit: cover;"
+                    alt="OPPO Flagship">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 px-4 py-2">
+                    <h3 class="fw-bold mb-0">OPPO Flagship Series</h3>
+                    <p class="mb-0 small">Pro-grade Leica optics & performance</p>
+                </div>
+            </a>
+        </div>
+        
+        {{-- Slide 6: Vivo --}}
+        <div class="carousel-item">
+            <a href="{{ route('home', ['brand' => 'Vivo']) }}#catalog">
+                <img src="{{ asset('image/banners/vivo-banner.jpg') }}"
+                    class="d-block w-100"
+                    style="max-height: 540px; object-fit: cover;"
+                    alt="Vivo Flagship">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 px-4 py-2">
+                    <h3 class="fw-bold mb-0">Vivo Flagship Series</h3>
                     <p class="mb-0 small">Pro-grade Leica optics & performance</p>
                 </div>
             </a>
