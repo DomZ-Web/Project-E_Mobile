@@ -74,6 +74,7 @@ class DashboardController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:200',
+            'brand' => 'required|string|max:100',
             'price' => 'required|numeric|min:0',
             'stock' => 'nullable|integer|min:0',
             'description' => 'nullable|string',
@@ -86,6 +87,7 @@ class DashboardController extends Controller
 
         $product = Product::create([
             'name' => $data['name'],
+            'brand' => $data['brand'],
             'price' => $data['price'],
             'stock' => $data['stock'] ?? 0,
             'description' => $data['description'] ?? '',

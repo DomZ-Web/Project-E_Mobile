@@ -14,7 +14,7 @@
     <div class="carousel-inner">
         {{-- Slide 1: iPhone --}}
         <div class="carousel-item active">
-            <a href="{{ route('home', ['brand' => 'iPhone']) }}#catalog">
+            <a href="{{ route('home', ['brand' => 'iPhone']) }}#catalog" data-keep-scroll>
                 <img src="{{ asset('image/banners/iphone-banner.jpg') }}"
                     class="d-block w-100"
                     style="max-height: 540px; object-fit: cover;"
@@ -24,7 +24,7 @@
 
         {{-- Slide 2: Samsung --}}
         <div class="carousel-item">
-            <a href="{{ route('home', ['brand' => 'Samsung']) }}#catalog">
+            <a href="{{ route('products.brand', 'Samsung') }}">
                 <img src="{{ asset('image/banners/samsung-banner.jpg') }}"
                     class="d-block w-100"
                     style="max-height: 540px; object-fit: cover;"
@@ -38,7 +38,7 @@
 
         {{-- Slide 3: Xiaomi --}}
         <div class="carousel-item">
-            <a href="{{ route('home', ['brand' => 'Xiaomi']) }}#catalog">
+            <a href="{{ route('products.brand', 'Xiaomi') }}">
                 <img src="{{ asset('image/banners/xiaomi-banner.jpg') }}"
                     class="d-block w-100"
                     style="max-height: 540px; object-fit: cover;"
@@ -52,42 +52,42 @@
 
         {{-- Slide 4: Google Pixel --}}
         <div class="carousel-item">
-            <a href="{{ route('home', ['brand' => 'Google']) }}#catalog">
+            <a href="{{ route('products.brand', 'Google Pixel') }}">
                 <img src="{{ asset('image/banners/googlepixel-banner.jpg') }}"
                     class="d-block w-100"
                     style="max-height: 540px; object-fit: cover;"
                     alt="Google Pixel">
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 px-4 py-2">
                     <h3 class="fw-bold mb-0">Google Pixel Series</h3>
-                    <p class="mb-0 small">Pro-grade Leica optics & performance</p>
+                    <p class="mb-0 small">Powered by Tensor & Gemini Intelligence</p>
                 </div>
             </a>
         </div>
-        
+
         {{-- Slide 5: OPPO --}}
         <div class="carousel-item">
-            <a href="{{ route('home', ['brand' => 'OPPO']) }}#catalog">
+            <a href="{{ route('products.brand', 'OPPO') }}">
                 <img src="{{ asset('image/banners/oppo-banner.jpg') }}"
                     class="d-block w-100"
                     style="max-height: 540px; object-fit: cover;"
                     alt="OPPO Flagship">
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 px-4 py-2">
                     <h3 class="fw-bold mb-0">OPPO Flagship Series</h3>
-                    <p class="mb-0 small">Pro-grade Leica optics & performance</p>
+                    <p class="mb-0 small">Hasselblad Master Camera & SUPERVOOC</p>
                 </div>
             </a>
         </div>
-        
+
         {{-- Slide 6: Vivo --}}
         <div class="carousel-item">
-            <a href="{{ route('home', ['brand' => 'Vivo']) }}#catalog">
+            <a href="{{ route('products.brand', 'Vivo') }}">
                 <img src="{{ asset('image/banners/vivo-banner.jpg') }}"
                     class="d-block w-100"
                     style="max-height: 540px; object-fit: cover;"
                     alt="Vivo Flagship">
                 <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 px-4 py-2">
                     <h3 class="fw-bold mb-0">Vivo Flagship Series</h3>
-                    <p class="mb-0 small">Pro-grade Leica optics & performance</p>
+                    <p class="mb-0 small">ZEISS Imaging & BlueVolt Power</p>
                 </div>
             </a>
         </div>
@@ -101,30 +101,38 @@
     </button>
 </div>
 
-{{-- 2. Simple Brand Category Pills + Model Search Bar --}}
+@if (session('success'))
+    <div class="container mt-3">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+@endif
+
+{{-- 2. Brand Category Pills + Model Search Bar --}}
 <div id="catalog" class="container py-4">
+    @php
+        $brands = ['iPhone', 'Samsung', 'Vivo', 'OPPO', 'Google Pixel', 'Xiaomi'];
+        $selectedBrand = $selectedBrand ?? request('brand');
+    @endphp
+
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        {{-- Brand Tabs --}}
         <div class="d-flex flex-wrap gap-2">
             <a href="{{ route('home') }}#catalog"
                data-keep-scroll
                class="btn rounded-pill px-3 {{ empty($selectedBrand) || $selectedBrand === 'All' ? 'btn-dark fw-bold' : 'btn-outline-dark' }}">
                 All Brands
             </a>
-            @php
-            $brands = $brands ?? ['iPhone', 'Samsung', 'Xiaomi', 'OPPO', 'Vivo'];
-            $selectedBrand = $selectedBrand ?? request('brand');
-            @endphp
-            @foreach ($brands as $brand)
-                <a href="{{ route('home', ['brand' => $brand]) }}#catalog"
-                   data-keep-scroll
-                   class="btn rounded-pill px-3 {{ ($selectedBrand ?? '') === $brand ? 'btn-dark fw-bold' : 'btn-outline-dark' }}">
-                    {{ $brand }}
+
+            @foreach ($brands as $b)
+                <a href="{{ route('products.brand', $b) }}"
+                   class="btn rounded-pill px-3 {{ ($selectedBrand ?? '') === $b ? 'btn-dark fw-bold' : 'btn-outline-dark' }}">
+                    {{ $b }}
                 </a>
             @endforeach
         </div>
 
-        {{-- Search Model Input --}}
         <form method="GET" action="{{ route('home') }}#catalog" class="d-flex gap-2" style="min-width: 280px;">
             @if (!empty($selectedBrand) && $selectedBrand !== 'All')
                 <input type="hidden" name="brand" value="{{ $selectedBrand }}">
@@ -140,10 +148,9 @@
             @endif
         </form>
     </div>
+</div>
 
-    {{-- Keep your exact existing product cards loop right below here! --}}
-
-<div class="container text-center mt-3 mb-5">
+<div class="container text-center mt-2 mb-5">
     <a href="#products" class="btn btn-warning btn-lg rounded-pill shadow-lg fw-bold">Shop Products</a>
 </div>
 
@@ -151,7 +158,9 @@
     <div class="container">
         <div class="row mb-4 text-center">
             <p class="text-uppercase text-muted small">Featured collection</p>
-            <h2 class="fw-bold">Shop our best iPhone models</h2>
+            <h2 class="fw-bold">
+                {{ ($selectedBrand ?? '') !== '' ? "Shop our best {$selectedBrand} models" : 'Shop our best flagship models' }}
+            </h2>
         </div>
 
         <div class="row gx-4 gy-4" id="products">
@@ -159,7 +168,10 @@
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100">
                     <a href="{{ route('product.detail', $product->id) }}" class="text-decoration-none text-dark">
-                        <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top" style="height:250px; object-fit:contain; background:#f8f9fa; padding:15px;">
+                        <img src="{{ Str::startsWith($product->image, 'image/') ? asset($product->image) : asset('storage/' . $product->image) }}"
+                            class="card-img-top"
+                            style="height:250px; object-fit:contain; background:#f8f9fa; padding:15px;"
+                            alt="{{ $product->name }}">
                     </a>
                     <div class="card-body d-flex flex-column">
                         <h5><a href="{{ route('product.detail', $product->id) }}" class="text-decoration-none text-dark">{{ $product->name }}</a></h5>
@@ -170,7 +182,7 @@
                             <input type="hidden" name="quantity" value="1">
                             <button type="submit" class="btn btn-sm btn-primary">Add to Cart</button>
                         </form>
-                     </div>
+                    </div>
                 </div>
             </div>
             @endforeach
@@ -203,26 +215,17 @@
         </div>
     </div>
 </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const el = document.getElementById('heroPhoneCarousel');
+        if (el && window.bootstrap && window.bootstrap.Carousel) {
+            window.bootstrap.Carousel.getOrCreateInstance(el, {
+                interval: 5000,
+                ride: 'carousel',
+                pause: false
+            });
+        }
+    });
+</script>
 @endsection
-
-@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-@endif
-
-{{-- Everything you already have in home.blade.php stays right here --}}
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const el = document.getElementById('heroPhoneCarousel');
-            if (el && window.bootstrap && window.bootstrap.Carousel) {
-                window.bootstrap.Carousel.getOrCreateInstance(el, {
-                    interval: 5000,
-                    ride: 'carousel',
-                    pause: false
-                });
-            }
-        });
-    </script>

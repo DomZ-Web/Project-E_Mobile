@@ -60,3 +60,5 @@ Route::middleware(['auth', 'admin']) // use your actual admin middleware alias
         Route::post('/orders/{id}/confirm-payment', [DashboardController::class, 'confirmOrderAndPayment'])->name('orders.confirm_payment');
         Route::post('/orders/{id}/complete-delivery', [DashboardController::class, 'completeDelivery'])->name('orders.complete_delivery');
     });
+    
+Route::get('/brand/{brand}', [ProductController::class, 'byBrand'])->name('products.brand');

@@ -28,15 +28,16 @@
                            class="form-control @error('name') is-invalid @enderror" placeholder="e.g. iPhone 17 Pro Max" required>
                 </div>
 
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Brand Category</label>
-                        <select name="brand" class="form-select" required>
-                            <option value="iPhone">iPhone (Apple)</option>
-                            <option value="Samsung">Samsung</option>
-                            <option value="Xiaomi">Xiaomi</option>
-                            <option value="OPPO">OPPO</option>
-                            <option value="Vivo">Vivo</option>
-                            <option value="Other">Other</option>
+                   <div class="mb-3">
+                        <label for="brand" class="form-label">Brand Category</label>
+                        <select name="brand" id="brand" class="form-select" required>
+                            <option value="iPhone" {{ old('brand') === 'iPhone' ? 'selected' : '' }}>iPhone (Apple)</option>
+                            <option value="Samsung" {{ old('brand') === 'Samsung' ? 'selected' : '' }}>Samsung</option>
+                            <option value="Vivo" {{ old('brand') === 'Vivo' ? 'selected' : '' }}>Vivo</option>
+                            <option value="OPPO" {{ old('brand') === 'OPPO' ? 'selected' : '' }}>OPPO</option>
+                            <option value="Google Pixel" {{ old('brand') === 'Google Pixel' ? 'selected' : '' }}>Google Pixel</option>
+                            <option value="Xiaomi" {{ old('brand') === 'Xiaomi' ? 'selected' : '' }}>Xiaomi</option>
+                            <option value="Other" {{ old('brand') === 'Other' ? 'selected' : '' }}>Other</option>
                         </select>
                     </div>
 
