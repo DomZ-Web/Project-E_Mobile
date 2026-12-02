@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable = ['name', 'price', 'description', 'image', 'stock'];
+    protected $fillable = ['name','brand', 'price', 'description', 'image', 'stock'];
 
     public function variants()
     {

@@ -28,6 +28,18 @@
                            class="form-control @error('name') is-invalid @enderror" placeholder="e.g. iPhone 17 Pro Max" required>
                 </div>
 
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Brand Category</label>
+                        <select name="brand" class="form-select" required>
+                            <option value="iPhone">iPhone (Apple)</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Xiaomi">Xiaomi</option>
+                            <option value="OPPO">OPPO</option>
+                            <option value="Vivo">Vivo</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <label for="price" class="form-label">Price (USD)</label>
