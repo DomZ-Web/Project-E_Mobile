@@ -102,7 +102,7 @@
                                         @endif
                                         <div class="small text-muted">Qty: {{ $item->quantity }}</div>
                                     </div>
-                                    <span class="fw-semibold">${{ number_format((float) ($item->price * $item->quantity), 2) }}</span>
+                                    <span class="fw-semibold">${{ number_format((float) ($item->price * $item->qty), 2) }}</span>
                                 </li>
                             @endforeach
                             <li class="list-group-item d-flex justify-content-between bg-light fw-bold">
