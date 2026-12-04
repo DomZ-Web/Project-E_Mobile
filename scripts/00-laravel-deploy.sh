@@ -9,7 +9,6 @@ user www-data;
 worker_processes auto;
 pid /run/nginx/nginx.pid;
 
-rm -rf /var/www/html/public/storage && php artisan storage:link || true
 
 events {
     worker_connections 1024;
@@ -57,7 +56,7 @@ php artisan route:clear || true
 php artisan view:clear || true
 php artisan config:cache || true
 php artisan route:cache || true
-php artisan storage:link || true
+rm -rf /var/www/html/public/storage && php artisan storage:link || true
 
 php-fpm -D
 exec nginx -g "daemon off;"
