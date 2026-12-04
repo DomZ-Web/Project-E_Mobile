@@ -4,6 +4,26 @@ set -e
 mkdir -p /run/nginx /var/log/nginx /var/www/html/storage/framework/{sessions,views,cache} /var/www/html/bootstrap/cache
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
+cat <<'EOF' > /etc/nginx/nginx.conf
+user www-data;
+worker_processes auto;
+pid /run/nginx/nginx.pid;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    sendfile on;
+    keepalive_timeout 65;
+    include /etc/nginx/http.d/*.conf;
+}
+EOF
+
+rm -f /etc/nginx/http.d/*.conf
+
 cat <<'EOF' > /etc/nginx/http.d/default.conf
 server {
     listen 80;
