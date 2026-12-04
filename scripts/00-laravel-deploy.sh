@@ -9,6 +9,8 @@ user www-data;
 worker_processes auto;
 pid /run/nginx/nginx.pid;
 
+rm -rf /var/www/html/public/storage && php artisan storage:link || true
+
 events {
     worker_connections 1024;
 }
