@@ -1,8 +1,7 @@
 FROM php:8.4-fpm-alpine
 
-RUN apk add --no-cache nginx curl zip unzip git icu-dev libzip-dev oniguruma-dev \
+RUN apk add --no-cache nginx ca-certificates curl zip unzip git icu-dev libzip-dev oniguruma-dev \
     && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath zip intl
-
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
