@@ -54,9 +54,17 @@ EOF
 php artisan config:clear || true
 php artisan route:clear || true
 php artisan view:clear || true
+php artisan cache:clear || true
 php artisan config:cache || true
 php artisan route:cache || true
 rm -rf /var/www/html/public/storage && php artisan storage:link || true
 
 php-fpm -D
 exec nginx -g "daemon off;"
+
+mkdir -p /run/nginx /var/log/nginx \
+    /var/www/html/storage/framework/{sessions,views,cache/data} \
+    /var/www/html/storage/logs \
+    /var/www/html/bootstrap/cache
+chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
