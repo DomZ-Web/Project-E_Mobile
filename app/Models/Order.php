@@ -13,10 +13,13 @@ class Order extends Model
         'payment_status',
         'delivery_status',
         'delivery_location',
+        'full_name',
+        'address',
+        'city',
         'phone',
         'status',
+        'notified',
     ];
-
     public function user()
     {
         return $this->belongsTo(User::class);

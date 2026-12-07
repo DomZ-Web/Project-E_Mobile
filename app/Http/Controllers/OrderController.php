@@ -55,6 +55,14 @@ class OrderController extends Controller
             return redirect()->route('cart.index');
         }
 
+        $validated = $request->validate([
+            'first_name' => ['nullable', 'string', 'max:100'],
+            'last_name' => ['nullable', 'string', 'max:100'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:100'],
+        ]);
+
         foreach ($cartItems as $item) {
             if ($item['product']->stock < $item['qty']) {
                 return redirect()->route('cart.index')
@@ -75,12 +83,17 @@ class OrderController extends Controller
             ]);
 
             foreach ($cartItems as $item) {
-                OrderItem::create([
-                    'order_id' => $order->id,
-                    'product_id' => $item['product']->id,
-                    'variant_id' => $item['variant']?->id,
-                    'qty' => $item['qty'],
-                    'price' => $item['product']->price,
+            $fullName = trim(($validated['first_name'] ?? '') . ' ' . ($validated['last_name'] ?? ''));
+
+                $order = Order::create([
+                    'user_id' => Auth::id(),
+                    'total' => $grandTotal,
+                    'status' => 'paid',
+                    'notified' => false,
+                    'full_name' => $fullName !== '' ? $fullName : null,
+                    'phone' => $validated['phone'] ?? null,
+                    'address' => $validated['address'] ?? null,
+                    'city' => $validated['city'] ?? null,
                 ]);
                 $item['product']->decrement('stock', $item['qty']);
             }

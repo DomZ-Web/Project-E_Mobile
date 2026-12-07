@@ -40,11 +40,11 @@
                     <ion-icon name="cart-outline"></ion-icon> Cart
                 </a>
 
-                @auth
-                    <div class="d-flex align-items-center gap-2 bg-secondary bg-opacity-25 px-3 py-1 rounded-pill border border-secondary">
+                 @auth
+                    <a href="{{ route('account.edit') }}" class="d-flex align-items-center gap-2 bg-secondary bg-opacity-25 px-3 py-1 rounded-pill border text-decoration-none">
                         <span class="text-white-50 small">Welcome,</span>
                         <span class="fw-bold text-info">{{ auth()->user()->username }}</span>
-                    </div>
+                    </a>
                     <a href="{{ route('logout') }}" class="btn btn-danger px-3 rounded-pill btn-sm fw-bold">Logout</a>
                 @else
                     <a href="{{ route('login') }}" class="btn btn-outline-info px-3 rounded-pill btn-sm">Login</a>

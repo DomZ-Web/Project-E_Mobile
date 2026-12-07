@@ -7,6 +7,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\CustomerDashboardController;
+use App\Http\Controllers\ProfileController;
 
 // Customer Dashboard Routes
 Route::middleware(['auth'])->group(function () {
@@ -24,6 +25,11 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
 Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::get('/account', [ProfileController::class, 'edit'])->name('account.edit');
+    Route::patch('/account/profile', [ProfileController::class, 'updateProfile'])->name('account.profile');
+    Route::patch('/account/password', [ProfileController::class, 'updatePassword'])->name('account.password');
+});
 
 // Cart & Checkout
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
